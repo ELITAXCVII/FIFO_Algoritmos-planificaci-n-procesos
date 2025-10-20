@@ -1,11 +1,13 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Arrays;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class ColaAutos {
+public class ColaElementos {
     public static void main(String[] args) {
 
         Trabajo a = new Trabajo(3,2, 10);
@@ -14,22 +16,28 @@ public class ColaAutos {
         Trabajo d = new Trabajo(4,1, 7);
         Trabajo e = new Trabajo(2,3,12);
 
-        Queue<Trabajo>trabajoQueue =new LinkedList<>();
-        trabajoQueue.offer(c);
-        trabajoQueue.offer(d);
-        trabajoQueue.offer(a);
-        trabajoQueue.offer(e);
-        trabajoQueue.offer(b);
-        public ColaAutos
+        List<Trabajo> trabajo = Arrays.asList(c,d,a,e,b);
 
-        System.out.printf("Cola de trabajo: " + trabajoQueue);
 
-        public int tiempoEspera(int rafaga){
-            for(Trabajo cola:trabajoQueue){
+        System.out.println("Orden SJF según diagrama: " + trabajo);
 
-            }
+        float tiempoActual = 0;
+        float totalEspera = 0;
+        float totalRetorno = 0;
+
+        for (Trabajo t : trabajo) {
+            float espera = tiempoActual - t.getTiempo();
+            float retorno = tiempoActual + t.getRafaga();
+
+            System.out.println(t + " = Espera: " + espera + " ut, Retorno: " + retorno + " ut");
+
+            totalEspera += espera;
+            totalRetorno += retorno;
+            tiempoActual += t.getRafaga();
         }
 
+        System.out.println("\nTiempo medio de espera: " + (totalEspera / 5) + " ut");
+        System.out.println("Tiempo medio de retorno: " + (totalRetorno / 5) + " ut");
 
     }
 }
